@@ -122,18 +122,19 @@ Irancell     MCI      Rightel   Market News
 
 ## Workflow
 
-![Workflow Diagram](n8n_workflow_diagram.png)
+![Workflow Diagram](images/n8n_workflow_diagram.png)
 
-![Workflow](workflow.PNG)
+![Workflow](images/workflow.PNG)
 
 ---
 
 ## Sample Report
 
-![Report Sample 1](report1.PNG)
-![Report Sample 2](report2.PNG)
-![Report Sample 3](report3.PNG)
-
+![Report Sample 1](images/report1.PNG)
+![Report Sample 2](images/report2.PNG)
+![Report Sample 3](images/report3.PNG)
+![Report Sample 3](images/report4.PNG)
+![Report Sample 3](images/report5.PNG)
 ---
 
 ## Technologies
