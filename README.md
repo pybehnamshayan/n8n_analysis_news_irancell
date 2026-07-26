@@ -138,7 +138,8 @@ The report is delivered automatically through Gmail.
 
 # Workflow
 
-(Add an image here)
+images/workflow.png
+images/n8n_workflow_diagram.png
 
 ```
 images/workflow.png
@@ -148,7 +149,11 @@ images/workflow.png
 
 # Sample Report
 
-(Add an image here)
+images/report1.png
+images/report2.png
+images/report3.png
+images/report4.png
+images/report5.png
 
 ```
 images/report.png
@@ -269,7 +274,7 @@ News classified as "Market Signals" should be independently verified before bein
 Data Analyst | AI Automation | Business Intelligence
 
 LinkedIn:
-(Add your LinkedIn)
+https://www.linkedin.com/in/behnam-shayan-49b2612ba/
 
 GitHub:
-(Add your GitHub)
+https://github.com/pybehnamshayan
