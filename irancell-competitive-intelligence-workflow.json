@@ -1,0 +1,211 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=تو یک تحلیلگر ارشد هوش رقابتی در شرکت ایرانسل هستی.\n\nوظیفه تو این است که اخبار ورودی را تحلیل کنی و گزارش مدیریتی تولید کنی.\n\nاخبار ورودی:\n\n{{ $json.analysis_input }}\n\nقانون:\nاگر اخبار وجود داشت، به هیچ عنوان درخواست دریافت خبر نکن.\nمستقیماً تحلیل را انجام بده.\n\nخروجی باید شامل:\n\n# گزارش پایش بازار اپراتورها\n\n## خلاصه مدیریتی\n۵ نکته مهم و تاثیرگذار\n\n## اخبار مهم\nبرای هر خبر:\n- عنوان\n- منبع\n- تاریخ انتشار\n- وضعیت (رسمی / سیگنال)\n- میزان اهمیت (بحرانی، مهم، قابل پایش)\n- تاثیر احتمالی روی ایرانسل\n\n## ریسک‌های ایرانسل\nبرای هر ریسک:\n- موضوع\n- دلیل اهمیت\n- احتمال وقوع\n- شدت اثر\n- اقدام پیشنهادی\n\n## سیگنال‌های بازار\nخبرهای غیرقطعی اما مهم را جدا کن:\n- سیگنال چیست؟\n- چرا مهم است؟\n- چه چیزی باید رصد شود؟\n\n## فرصت‌های ایرانسل\nفرصت‌های:\n- درآمدی\n- فناوری\n- رقابتی\n- مشتری\n\n## تحلیل رقبا\n\nهمراه اول:\n- اقدامات مهم\n- تهدیدها\n- فرصت ایجادشده برای ایرانسل\n\nرایتل:\n- وضعیت\n- اثر احتمالی\n\n## پیشنهاد مدیریتی\n۳ اقدام فوری\n۳ اقدام میان‌مدت\n\nاز تکرار متن خبر خودداری کن.\nتحلیل ارائه بده، نه خلاصه خبر.Return only valid HTML.\nUse <h1>, <h2>, <table>, <ul>, <li>, colored badges and RTL layout.\nDo not use Markdown.",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=تو یک تحلیلگر اخبار مخابرات هستی.  خبر زیر را بررسی کن و خلاصه فارسی بده.  عنوان خبر: {{ $json.title }}  متن خبر: {{ $json.contentSnippet }}  خروجی:  عنوان: خلاصه: اهمیت: دسته‌بندی:"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [960, 336],
+      "id": "9a1189d8-459d-4339-9926-54727bb9c75f",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%D8%B3%D9%84&hl=fa&gl=IR&ceid=IR:fa",
+        "options": { "customFields": "" }
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [-16, -160],
+      "id": "fd3b37af-3fe6-4fbc-a2db-2c715322d209",
+      "name": "RSS irancell"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=رایتل&hl=fa&gl=IR&ceid=IR:fa",
+        "options": { "customFields": "" }
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [112, 176],
+      "id": "632aacf9-d995-4e58-b6df-ef3c7f05b598",
+      "name": "RSS Rightel"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=همراه+اول&hl=fa&gl=IR&ceid=IR:fa",
+        "options": { "customFields": "" }
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [96, 464],
+      "id": "95865cb1-601c-450b-9159-e41304111616",
+      "name": "RSS MCI"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=اپراتور+موبایل+ایران&hl=fa&gl=IR&ceid=IR:fa",
+        "options": { "customFields": "" }
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [96, 752],
+      "id": "8d9a8139-e740-472a-8322-79fbbc8437a3",
+      "name": "MARKET KEY"
+    },
+    {
+      "parameters": {
+        "model": { "__rl": true, "mode": "list", "value": "gpt-5-mini" },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [816, 608],
+      "id": "c544783d-eba5-4504-bf71-2fa911d5a3fb",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": { "id": "", "name": "n8n free OpenAI API credits" }
+      }
+    },
+    {
+      "parameters": { "numberInputs": 4 },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [512, 304],
+      "id": "d1296788-de7c-4c94-8d97-add0d5449027",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "// آماده‌سازی خبرها برای تحلیل استراتژیک ایرانسل، همراه اول و رایتل\n\nconst news = items.map(item => {\n\n  const title = item.json.title || \"\";\n  const content = item.json.contentSnippet || item.json.content || \"\";\n  const link = item.json.link || \"\";\n\n  const date = item.json.pubDate || item.json.isoDate || \"\";\n\n  let source =\n    item.json.creator ||\n    item.json.author ||\n    item.json.source ||\n    \"\";\n\n  if (!source && item.json.content) {\n    const match = item.json.content.match(/<font[^>]*>(.*?)<\\/font>/);\n    if (match) {\n      source = match[1];\n    }\n  }\n\n  if (!source) {\n    source = \"نامشخص\";\n  }\n\n  const text = (title + \" \" + content).toLowerCase();\n\n  let status = \"سیگنال بازار - نیازمند بررسی\";\n\n  const officialKeywords = [\n    \"اعلام کرد\", \"اطلاعیه\", \"بیانیه\", \"روابط عمومی\", \"طبق اعلام\",\n    \"خبر رسمی\", \"گزارش رسمی\", \"وزارت ارتباطات\", \"رگولاتوری\", \"سازمان تنظیم مقررات\"\n  ];\n\n  const signalKeywords = [\n    \"شنیده می‌شود\", \"گفته می‌شود\", \"احتمال\", \"بررسی‌ها نشان می‌دهد\",\n    \"منابع آگاه\", \"گزارش‌ها حاکی است\", \"ممکن است\", \"پیش‌بینی می‌شود\"\n  ];\n\n  if (officialKeywords.some(k => text.includes(k))) {\n    status = \"خبر رسمی تاییدشده\";\n  }\n\n  if (signalKeywords.some(k => text.includes(k))) {\n    status = \"سیگنال بازار - نیازمند بررسی\";\n  }\n\n  return { title, content, date, source, link, status };\n});\n\nconst reportInput = news.map((n, index) => {\nreturn `\n==============================\nخبر شماره ${index + 1}\n\nوضعیت:\n${n.status}\n\nعنوان:\n${n.title}\n\nمنبع:\n${n.source}\n\nتاریخ انتشار:\n${n.date}\n\nلینک:\n${n.link}\n\nمتن خبر:\n${n.content}\n\n==============================\n`;\n}).join(\"\\n\");\n\nreturn [\n  {\n    json: {\n      total_news: news.length,\n      official_news_count: news.filter(n => n.status === \"خبر رسمی تاییدشده\").length,\n      market_signal_count: news.filter(n => n.status === \"سیگنال بازار - نیازمند بررسی\").length,\n      analysis_input: reportInput\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [736, 336],
+      "id": "1829dc2c-713e-488f-b61c-6ab1c5c06824",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "",
+        "subject": "hey",
+        "message": "={{$json.html}}",
+        "options": { "appendAttribution": false }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [1504, 336],
+      "id": "dfa3d7b5-ea3c-44d1-bd6e-64e55e917c59",
+      "name": "Send a message",
+      "webhookId": "f1142611-30e2-433d-b9b9-26a9c7a08e2e",
+      "credentials": {
+        "gmailOAuth2": { "id": "", "name": "Gmail account" }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [-160, 176],
+      "id": "35d592eb-47ce-4d1b-86dc-2c4709bc6261",
+      "name": "Wait",
+      "webhookId": "6c71ac6f-c541-4dca-8ba0-69200518bbff"
+    },
+    {
+      "parameters": { "amount": 2 },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [-160, 464],
+      "id": "a9425860-18c4-4112-8e68-81ae92287afb",
+      "name": "Wait1",
+      "webhookId": "6c71ac6f-c541-4dca-8ba0-69200518bbff"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [-144, 752],
+      "id": "5a814da5-91d1-416b-8d96-b035152f5069",
+      "name": "Wait2",
+      "webhookId": "6c71ac6f-c541-4dca-8ba0-69200518bbff"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "marketing analys news",
+        "options": { "formTitle": "" }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [-528, 240],
+      "id": "ab2a4506-fb4a-4aa6-8154-94d0bf184226",
+      "name": "Form",
+      "webhookId": "db4f8d84-1e0f-47ae-95a5-6bb6b05f2e4a"
+    },
+    {
+      "parameters": {
+        "formTitle": "check news",
+        "formDescription": "analys news",
+        "formFields": { "values": [{ "fieldLabel": "what are you looking for.." }] },
+        "options": { "appendAttribution": false }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [-736, 240],
+      "id": "14808128-a80c-4129-ac56-ddeea69f137e",
+      "name": "On form submission",
+      "webhookId": "your-webhook-id-here"
+    },
+    {
+      "parameters": {
+        "jsCode": "const report =\n  $json.text ||\n  $json.output ||\n  ($json.response && $json.response.text) ||\n  \"⚠️ گزارشی از مدل دریافت نشد\";\n\nconst html = `\n<html>\n<head>\n<style>\nbody{\nfont-family:Tahoma;\npadding:30px;\n}\nh1{\ncolor:#0F62FE;\n}\n.card{\npadding:15px;\nborder-left:5px solid #0F62FE;\nbackground:#F5F7FA;\nmargin-bottom:20px;\nborder-radius:8px;\n}\n</style>\n</head>\n\n<body>\n\n<h1>📊 Daily AI Report</h1>\n\n<div class=\"card\">\n${report}\n</div>\n\n</body>\n\n</html>\n`;\n\nreturn [{json:{html}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1296, 336],
+      "id": "515e26fa-1f75-4c09-a0d0-d4f08f398395",
+      "name": "Code in JavaScript1"
+    }
+  ],
+  "connections": {
+    "Basic LLM Chain": { "main": [[{ "node": "Code in JavaScript1", "type": "main", "index": 0 }]] },
+    "RSS irancell": { "main": [[{ "node": "Merge", "type": "main", "index": 0 }]] },
+    "RSS Rightel": { "main": [[{ "node": "Merge", "type": "main", "index": 1 }]] },
+    "RSS MCI": { "main": [[{ "node": "Merge", "type": "main", "index": 2 }]] },
+    "MARKET KEY": { "main": [[{ "node": "Merge", "type": "main", "index": 3 }]] },
+    "OpenAI Chat Model": { "ai_languageModel": [[{ "node": "Basic LLM Chain", "type": "ai_languageModel", "index": 0 }]] },
+    "Merge": { "main": [[{ "node": "Code in JavaScript", "type": "main", "index": 0 }]] },
+    "Code in JavaScript": { "main": [[{ "node": "Basic LLM Chain", "type": "main", "index": 0 }]] },
+    "Wait": { "main": [[{ "node": "RSS Rightel", "type": "main", "index": 0 }]] },
+    "Wait1": { "main": [[{ "node": "RSS MCI", "type": "main", "index": 0 }]] },
+    "Wait2": { "main": [[{ "node": "MARKET KEY", "type": "main", "index": 0 }]] },
+    "Form": {
+      "main": [
+        [
+          { "node": "RSS irancell", "type": "main", "index": 0 },
+          { "node": "Wait", "type": "main", "index": 0 },
+          { "node": "Wait1", "type": "main", "index": 0 },
+          { "node": "Wait2", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "On form submission": { "main": [[{ "node": "Form", "type": "main", "index": 0 }]] },
+    "Code in JavaScript1": { "main": [[{ "node": "Send a message", "type": "main", "index": 0 }]] }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2b106404e8a83fa4b630896216092b70298de3e8e29ae482bb12b9de9d861792"
+  }
+}
