@@ -225,10 +225,12 @@ News classified as "Market Signals" should be independently verified before bein
 
 ---
 
-## Author
+# Author
 
 **Behnam Shayan**
+
 Data Analyst | AI Automation | Business Intelligence
 
-- LinkedIn: [linkedin.com/in/behnam-shayan-49b2612ba](https://www.linkedin.com/in/behnam-shayan-49b2612ba/)
-- GitHub: [github.com/pybehnamshayan](https://github.com/pybehnamshayan)
+LinkedIn: [linkedin.com/in/behnam-shayan-49b2612ba](https://www.linkedin.com/in/behnam-shayan-49b2612ba/?skipRedirect=true)
+
+GitHub: [github.com/pybehnamshayan](https://github.com/pybehnamshayan)
